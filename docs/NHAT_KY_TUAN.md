@@ -9,7 +9,8 @@ Ghi lại công việc của nhóm theo từng tuần. Nguồn: lịch sử comm
 | Hoan Thien | Trưởng nhóm nghiên cứu | `leejihoon-quant` |
 | Minh Hieu | Máy chủ và hạ tầng cloud | `Hieudevnekkk`, `Nguyen Minh Hieu` |
 | Quang Chung | Thuật toán | `Dương Quang Chung` |
-| Thanh Duc, Tien Dung | Dữ liệu và huấn luyện | `viduc2811` và làm việc trên Colab |
+| Thanh Duc | Dữ liệu và huấn luyện | `viduc2811` |
+| Tien Dung | Dữ liệu và huấn luyện | `lamsongbua` |
 
 ---
 
