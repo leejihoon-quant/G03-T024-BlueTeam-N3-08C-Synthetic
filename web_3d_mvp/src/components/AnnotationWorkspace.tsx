@@ -27,6 +27,7 @@ import {
   PanelRightOpen,
   ChevronDown,
   ChevronRight,
+  X,
 } from 'lucide-react';
 import { LidarViewport, type PickHit } from './LidarViewport';
 import { LabelPicker } from './LabelPicker';
@@ -909,7 +910,7 @@ export const AnnotationWorkspace: React.FC<AnnotationWorkspaceProps> = ({
             : candidates(bank, selected.class, Math.hypot(selected.cx, selected.cy), selected.yaw, az);
         const idx = cyc && cyc.boxId === selected.id ? cyc.idx : list.findIndex((c) => c.o.id === selected.bank_id && !!c.mirror === !!selected.mirror);
         tryInsert(selected.id, cyc && cyc.boxId === selected.id ? cyc.az : az, list, idx + 1, selected.id);
-      } else if (k === 'i' || k === 'I') setTool('insert');
+      } else if (k === 'i' || k === 'I') setTool((cur) => (cur === 'insert' ? 'select' : 'insert'));
       else if (k === 'n' || k === 'N') setTool('draw');
       else if (k === 'v' || k === 'V') setTool('select');
       else if (k === 't' || k === 'T') {
@@ -1115,9 +1116,14 @@ export const AnnotationWorkspace: React.FC<AnnotationWorkspaceProps> = ({
           </button>
           <button
             className={railBtn(tool === 'insert')}
-            onClick={() => setTool('insert')}
+            onClick={() => setTool((cur) => (cur === 'insert' ? 'select' : 'insert'))}
             disabled={!bank}
-            title={t(`Insert a real object (I), ${bank?.objects.length ?? 0} in the bank`, `Chèn vật thật (I), ${bank?.objects.length ?? 0} vật trong kho`)}
+            aria-pressed={tool === 'insert'}
+            title={
+              tool === 'insert'
+                ? t('Stop inserting (I or Esc)', 'Tắt chèn vật (I hoặc Esc)')
+                : t(`Insert a real object (I), ${bank?.objects.length ?? 0} in the bank`, `Chèn vật thật (I), ${bank?.objects.length ?? 0} vật trong kho`)
+            }
             aria-label={t('Insert real object', 'Chèn vật thật')}
           >
             <PackagePlus className="w-5 h-5" />
@@ -1174,7 +1180,18 @@ export const AnnotationWorkspace: React.FC<AnnotationWorkspaceProps> = ({
               <div className="absolute top-2 left-2 z-10 w-[300px] bg-st-control/95 backdrop-blur-md border border-st-border rounded-sm p-2.5 text-[11px] text-st-text space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold">{t('Insert a real object', 'Chèn vật thật')}</span>
-                  <span className="text-st-muted">{t(`${bank.objects.length} in bank`, `kho ${bank.objects.length} vật`)}</span>
+                  <span className="flex items-center gap-2">
+                    <span className="text-st-muted">{t(`${bank.objects.length} in bank`, `kho ${bank.objects.length} vật`)}</span>
+                    <button
+                      type="button"
+                      onClick={() => setTool('select')}
+                      title={t('Stop inserting (I or Esc)', 'Tắt chèn vật (I hoặc Esc)')}
+                      className="h-6 px-1.5 rounded-sm border border-st-border bg-st-panel text-st-muted hover:text-st-text hover:border-acc flex items-center gap-1 cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" aria-hidden="true" />
+                      {t('Stop', 'Tắt')}
+                    </button>
+                  </span>
                 </div>
                 <div className="grid grid-cols-3 gap-1">
                   {bankClasses.map((c) => (
