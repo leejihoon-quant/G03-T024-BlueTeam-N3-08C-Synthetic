@@ -79,7 +79,7 @@ export const COPY: Record<Lang, LandingCopy> = {
     langSwitch: { label: 'Tiếng Việt', aria: 'Xem trang bằng tiếng Việt' },
     nav: {
       aria: 'Sections',
-      vision: 'Hard cases',
+      vision: 'Edge cases',
       simulate: 'Simulate',
       physics: 'Physics',
       benchmarks: 'Benchmark',
@@ -107,7 +107,7 @@ export const COPY: Record<Lang, LandingCopy> = {
     },
     cases: {
       title: 'The moments that matter are the ones it rarely sees',
-      lead: 'One storm, four hard cases. A camera detector misses or doubts most of these road users.',
+      lead: 'One storm, four edge cases. A camera detector misses or doubts most of these road users.',
       alt: 'Four rainy scenes with camera detections: an occluded crossing, a flooded road, spray and fog on a highway, glare at night',
       labels: ['occluded', 'flooded', 'spray + fog', 'glare'],
       blindTitle: 'The camera goes blind. The laser still sees shape',
@@ -223,7 +223,7 @@ export const COPY: Record<Lang, LandingCopy> = {
     langSwitch: { label: 'English', aria: 'View this page in English' },
     nav: {
       aria: 'Mục lục trang',
-      vision: 'Tình huống khó',
+      vision: 'Tình huống hiếm',
       simulate: 'Mô phỏng',
       physics: 'Vật lý',
       benchmarks: 'Benchmark',
@@ -251,7 +251,7 @@ export const COPY: Record<Lang, LandingCopy> = {
     },
     cases: {
       title: 'Lúc nguy hiểm nhất lại là lúc mô hình ít được học nhất',
-      lead: 'Một cơn mưa, bốn tình huống khó. Camera bỏ sót hoặc nhận diện chập chờn phần lớn người và xe ở đây.',
+      lead: 'Một cơn mưa, bốn tình huống hiếm. Camera bỏ sót hoặc nhận diện chập chờn phần lớn người và xe ở đây.',
       alt: 'Bốn cảnh mưa có khung nhận diện của camera: người qua đường bị che khuất, đường ngập, nước bắn và sương mù trên cao tốc, lóa đèn ban đêm',
       labels: ['bị che khuất', 'đường ngập', 'nước bắn + sương mù', 'lóa đèn'],
       blindTitle: 'Camera mất tầm nhìn. Tia laser vẫn thấy hình khối',
